@@ -1495,7 +1495,7 @@ function createAppCard(app, index) {
   const playStoreBadge = (formattedInstalls && playStorePkg)
     ? `<a href="https://play.google.com/store/apps/details?id=${encodeURIComponent(playStorePkg)}" class="play-store-badge" target="_blank" rel="noopener noreferrer" title="View ${escapeHtml(app.appName)} on Google Play (${formattedInstalls} installs)" onclick="event.stopPropagation()"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Play_2022_icon.svg" alt="Google Play" loading="lazy"><span>${formattedInstalls}</span></a>`
     : "";
-  const dlBadge = `<span class="patch-stat-badge" title="${totalDownloads.toLocaleString()} NullStore downloads">📥 ${formatCompactNumber(totalDownloads)}</span>`;
+  const dlBadge = `<span class="patch-stat-badge" title="${totalDownloads.toLocaleString()} ChikaStore downloads">📥 ${formatCompactNumber(totalDownloads)}</span>`;
 
   const iconUrl = appStoreInfo?.iconUrl || null;
   const iconHtml = iconUrl ? `<img src="${iconUrl}" alt="${escapeHtml(app.appName)} icon" class="app-icon" loading="lazy" decoding="async" onerror="this.style.display='none'">` : '';
@@ -2535,7 +2535,7 @@ function createObtainiumInstructions(app, brand) {
   const obtainiumLatestUrl = "https://github.com/ImranR98/Obtainium/releases/latest";
 
   const baseUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname.replace(/\/$/, '')}`;
-  const aboutAppForObtainium = "Auto-added using **NullStore**\n"
+  const aboutAppForObtainium = "Auto-added using **ChikaStore**\n"
         + `${baseUrl}/?q=${encodeURIComponent(app?.appName)}\n\n`
         + "NOTE : Only edit app details in obtainium if you know what you are doing, it can break update tracker";
 

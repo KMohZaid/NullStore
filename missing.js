@@ -605,7 +605,7 @@ async function initMissingPage() {
   try {
     setStatusPill("checking", "Loading patchable apps...");
     const [dataResp, bundlesResp] = await Promise.all([fetch(DATA_URL), fetch(BUNDLES_URL)]);
-    if (!dataResp.ok) throw new Error(`Failed to load NullStore catalog (${dataResp.status})`);
+    if (!dataResp.ok) throw new Error(`Failed to load ChikaStore catalog (${dataResp.status})`);
     if (!bundlesResp.ok) throw new Error(`Failed to load awesome-morphe bundles (${bundlesResp.status})`);
 
     const [nullStoreData, bundlesData] = await Promise.all([dataResp.json(), bundlesResp.json()]);
