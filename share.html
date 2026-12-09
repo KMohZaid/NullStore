@@ -75,7 +75,7 @@
             if (!appKey || !sourceKey) { showError("Missing required parameters. Share links need both app and source."); return; }
             try {
                 if (typeof loadAppStore === "function") loadAppStore();
-                const dataResp = await fetch("https://cdn.jsdelivr.net/gh/KMohZaid/NullStore@main/data.json");
+                const dataResp = await fetch("./data.json", { cache: "no-cache" });
                 if (!dataResp.ok) throw new Error("Failed to load data");
                 const data = await dataResp.json(), apps = Array.isArray(data.apps) ? data.apps : [];
                 const app = apps.find(a => a.appKey === appKey);
