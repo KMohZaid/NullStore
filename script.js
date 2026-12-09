@@ -5,7 +5,7 @@
  * ==========================================
  */
 const CONFIG = {
-  "owner": "nullcpy",
+  "owner": "KMohZaid",
   "repo": "rvb",
   "knownArchs": [
     "arm64-v8a", "arm64", "aarch64", "armeabi-v7a", "arm-v7a", "arm32", "arm", "x86_64", "x86", "universal", "all"
@@ -75,10 +75,10 @@ const CONFIG = {
   // Header dropdown menus (GitHub / Donate / Social)
   "links": {
     "github": [
-      { "label": "Builder Repo", "url": "https://github.com/nullcpy/rvb" },
-      { "label": "Website Repo", "url": "https://github.com/nullcpy/nullcpy.github.io" },
+      { "label": "Builder Repo", "url": "https://github.com/KMohZaid/rvb" },
+      { "label": "Website Repo", "url": "https://github.com/KMohZaid/NullStore" },
       { "label": "Build Archive", "url": "https://nullcpy.github.io/archive" },
-      { "label": "Report an Issue", "url": "https://github.com/nullcpy/rvb/issues/new/choose" }
+      { "label": "Report an Issue", "url": "https://github.com/KMohZaid/rvb/issues/new/choose" }
     ],
     "donate": [
       { "label": "Patreon", "url": "https://www.patreon.com/cw/fahim_ahmed" },
@@ -1220,7 +1220,7 @@ async function loadReleases() {
     if (DOM.error) DOM.error.style.display = "none";
 
     loadAppStore();
-    const dataResp = await fetch("https://cdn.jsdelivr.net/gh/nullcpy/nullcpy.github.io@main/data.json");
+    const dataResp = await fetch("https://cdn.jsdelivr.net/gh/KMohZaid/NullStore-data@main/data.json");
     if (!dataResp.ok) throw new Error(`Failed to load data.json (${dataResp.status})`);
     const data = await dataResp.json();
 
