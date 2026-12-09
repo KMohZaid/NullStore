@@ -13,7 +13,7 @@
     "name": "nullstore",
     "compatibility_date": "2026-10-22",
     "build": {
-        "command": "node .github/scripts/inject-analytics.mjs && mkdir -p dist && cp index.html style.css script.js data.json social-preview.svg _headers dist/"
+        "command": "node .github/scripts/inject-analytics.mjs && mkdir -p dist && cp index.html style.css script.js data.json social-preview.svg share.html missing.html missing.js _headers dist/"
     },
     // No "main": pure static assets, so nothing is ever invoked as a Worker and no
     // Workers runtime request quota is consumed. No "observability" either -- there

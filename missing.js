@@ -3,6 +3,22 @@ const BUNDLES_URL = "https://raw.githubusercontent.com/nvbangg/awesome-morphe/ma
 const ISSUE_BASE_URL = "https://github.com/nullcpy/rvb/issues/new";
 const PLAY_STORE_ICON_URL = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Play_2022_icon.svg";
 const PAGE_BATCH_SIZE = 60;
+const SITE_BUILD_VERSION = "__BUILD_VERSION__";
+
+async function checkForNewSiteVersion() {
+  if (SITE_BUILD_VERSION.startsWith("__")) return;
+  try {
+    const resp = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const latest = data && data.version;
+    if (!latest || latest === SITE_BUILD_VERSION) return;
+    if (sessionStorage.getItem("nullstore_reloaded_version") === latest) return;
+    sessionStorage.setItem("nullstore_reloaded_version", latest);
+    await fetch(window.location.href, { cache: "reload" });
+    window.location.reload();
+  } catch (_) {}
+}
 
 const SORT_OPTIONS = [
   {
@@ -580,6 +596,7 @@ function renderNextBatch() {
 }
 
 async function initMissingPage() {
+  checkForNewSiteVersion();
   initDOM();
   setupTheme();
   setupSortMenu();

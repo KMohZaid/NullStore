@@ -324,8 +324,26 @@ let appliedPatchesCtx = null; // { app, brand, build, arch } kept so the pills c
 // Stoplist Threshold
 
 
+const SITE_BUILD_VERSION = "__BUILD_VERSION__";
+
+async function checkForNewSiteVersion() {
+  if (SITE_BUILD_VERSION.startsWith("__")) return;
+  try {
+    const resp = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const latest = data && data.version;
+    if (!latest || latest === SITE_BUILD_VERSION) return;
+    if (sessionStorage.getItem("nullstore_reloaded_version") === latest) return;
+    sessionStorage.setItem("nullstore_reloaded_version", latest);
+    await fetch(window.location.href, { cache: "reload" });
+    window.location.reload();
+  } catch (_) {}
+}
+
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
+  checkForNewSiteVersion();
   initDOM();
   setupTheme();
   setupEventListeners();

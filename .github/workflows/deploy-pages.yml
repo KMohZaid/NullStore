@@ -60,7 +60,11 @@ jobs:
       - name: Stage site for publishing
         run: |
           mkdir -p dist
-          cp index.html style.css script.js data.json social-preview.svg share.html dist/
+          cp index.html style.css script.js data.json social-preview.svg share.html missing.html missing.js dist/
+          BUILD_VER="${GITHUB_SHA::8}"
+          printf '{"version":"%s"}\n' "$BUILD_VER" > dist/version.json
+          sed -i -E "s/(style\.css|script\.js|missing\.js)\?v=[^\"']*/\1?v=${BUILD_VER}/g" dist/index.html dist/share.html dist/missing.html
+          sed -i "s/__BUILD_VERSION__/${BUILD_VER}/g" dist/script.js dist/missing.js
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
