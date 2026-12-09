@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1814" id="themeColorMeta">
+    <meta name="description"
+        content="Browse patchable Android apps from awesome-morphe not yet available in NullStore, along with their available patches, so you can request them.">
+    <title>Requestable Apps - NullStore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='20' width='72' height='70' rx='10' fill='%230B1220'/><path d='M30 30v-6c0-9 8-16 20-16s20 7 20 16v6' fill='none' stroke='%2300D084' stroke-width='7' stroke-linecap='round'/><text x='50' y='56' text-anchor='middle' dominant-baseline='middle' font-size='60' font-family='Arial,sans-serif' font-weight='700' fill='%2300D084'>&#248;</text></svg>">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="./" style="text-decoration: none; color: inherit;">NullStore</a></h1>
+            <div class="top-links" aria-label="Navigation links">
+                <a href="./" class="back-home-link">&larr; Back to Catalog</a>
+                <div class="top-link-wrap" id="themeMenuWrap">
+                    <button type="button" class="top-link menu-trigger" id="themeMenuBtn" aria-label="Theme"
+                        title="Theme" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="top-link-icon" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu" id="themeMenu" role="menu" aria-label="Theme options"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="missing-subtitle">Patchable apps not yet in NullStore &mdash; inspect available patches and request a build.</p>
+
+        <div class="update-pill checking" id="missingStatusPill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="spin">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"></path>
+            </svg>
+            <span id="missingStatusText">Loading missing apps...</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="search-box">
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="searchInput"
+                            placeholder="Search missing apps, package IDs, categories, patches...">
+                        <button type="button" id="searchClearBtn" aria-label="Clear search">&times;</button>
+                    </div>
+                    <div class="sort-dropdown" id="sortDropdown">
+                        <button type="button" class="sort-select" id="sortTrigger"
+                            aria-label="Sort by: Popular by PlayStore" title="Sort by: Popular by PlayStore"
+                            aria-haspopup="true" aria-expanded="false" aria-controls="sortMenu">
+                            <span class="sort-icon" id="sortTriggerIcon"></span>
+                        </button>
+                        <div class="dropdown-menu sort-menu" id="sortMenu" role="menu" aria-label="Sort apps"></div>
+                    </div>
+                </div>
+
+                <div class="filter-toolbar">
+                    <div class="category-dropdown-row">
+                        <div class="category-dropdown" id="categoryDropdown">
+                            <button type="button" class="category-dropdown-trigger" id="categoryDropdownTrigger"
+                                aria-haspopup="true" aria-expanded="false" aria-controls="categoryDropdownMenu">
+                                <svg class="category-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                                </svg>
+                                <span class="category-trigger-label" id="categoryDropdownLabel">All Categories</span>
+                                <span class="category-trigger-badge" id="categoryDropdownCount">0</span>
+                                <svg class="category-trigger-chevron" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu category-menu" id="categoryDropdownMenu" role="menu"
+                                aria-label="Filter by category" hidden></div>
+                        </div>
+                        <button type="button" class="category-filter-clear" id="clearCategoryFilter"
+                            aria-label="Clear category filter" title="Clear category filter" hidden>&times;</button>
+                    </div>
+                </div>
+
+                <div class="catalog-status-bar">
+                    <span id="catalogCountText" class="catalog-count-text"></span>
+                </div>
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Fetching patchable apps...</p>
+                </div>
+
+                <div id="builds" class="builds-grid"></div>
+                <div id="loadMoreWrap" class="missing-load-more-wrap" hidden>
+                    <button type="button" id="loadMoreBtn" class="missing-load-more-btn">Load more apps</button>
+                </div>
+
+                <div id="error" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="missing.js?v=1"></script>
+</body>
+
+</html>
