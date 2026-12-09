@@ -1220,7 +1220,7 @@ async function loadReleases() {
     if (DOM.error) DOM.error.style.display = "none";
 
     loadAppStore();
-    const dataResp = await fetch("https://cdn.jsdelivr.net/gh/KMohZaid/NullStore-data@main/data.json");
+    const dataResp = await fetch("https://cdn.jsdelivr.net/gh/KMohZaid/NullStore@main/data.json");
     if (!dataResp.ok) throw new Error(`Failed to load data.json (${dataResp.status})`);
     const data = await dataResp.json();
 

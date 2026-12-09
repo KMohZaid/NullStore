@@ -1,4 +1,4 @@
-const DATA_URL = "https://cdn.jsdelivr.net/gh/KMohZaid/NullStore-data@main/data.json";
+const DATA_URL = "https://cdn.jsdelivr.net/gh/KMohZaid/NullStore@main/data.json";
 const BUNDLES_URL = "https://raw.githubusercontent.com/nvbangg/awesome-morphe/main/data/official-bundles.json";
 const ISSUE_BASE_URL = "https://github.com/KMohZaid/rvb/issues/new";
 const PLAY_STORE_ICON_URL = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Play_2022_icon.svg";
