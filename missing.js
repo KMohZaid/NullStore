@@ -479,7 +479,7 @@ function applyFiltersAndRender() {
 
 function createAppCardElement(app) {
   const card = document.createElement("div");
-  card.className = "app-card";
+  card.className = "build-card app-card";
 
   const formattedInstalls = formatPlayStoreInstalls(app.installs);
   const playBadgeHtml = formattedInstalls
